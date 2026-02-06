@@ -1,0 +1,34 @@
+# Voice Wake Word System Configuration
+
+# Wake word settings
+wake_word: "hey-openclaw"  # Built-in Porcupine wake words or path to custom .ppn file
+sensitivity: 0.5           # 0.0 (less sensitive) - 1.0 (more sensitive)
+
+# Audio settings
+sample_rate: 16000
+frame_length: 512
+channels: 1
+silence_threshold: 500     # ms of silence to stop recording
+max_recording_duration: 10 # seconds
+
+# Speech-to-text
+whisper_model: "base"      # tiny, base, small, medium, large
+language: "no"             # "no" for Norwegian, "en" for English, null for auto-detect
+stt_timeout: 30            # seconds
+
+# Text-to-speech
+use_openclaw_tts: true     # Use OpenClaw's built-in TTS
+tts_fallback: "system"     # "system" or "none"
+
+# Service settings
+auto_start: true
+log_level: "INFO"
+log_file: "/Users/utlan1101/.openclaw/workspace/voice-interactions.log"
+
+# OpenClaw integration
+openclaw_bin: "openclaw"   # Path to openclaw binary
+gateway_url: null          # Optional: http://localhost:3000
+
+# Porcupine API key (get from https://console.picovoice.ai/)
+# Set via environment variable: PORCUPINE_ACCESS_KEY
+porcupine_access_key: null

@@ -1,0 +1,90 @@
+# Advanced Configuration Example for Voice Wake System
+# Copy this to config.yaml and customize as needed
+
+# Wake word settings
+wake_word: "hey-openclaw"  # Built-in: porcupine, alexa, computer, hey-siri
+                            # Or path to custom .ppn file: "/path/to/custom.ppn"
+sensitivity: 0.5           # 0.0 (less sensitive) - 1.0 (more sensitive)
+                            # Higher = more detections but more false positives
+                            # Lower = fewer false positives but might miss some
+
+# Audio settings
+sample_rate: 16000         # 16kHz is standard for speech (don't change)
+frame_length: 512          # Audio frame size (don't change unless needed)
+channels: 1                # Mono audio (stereo not supported by Porcupine)
+silence_threshold: 500     # Milliseconds of silence to stop recording
+                            # Lower = cuts off faster, Higher = waits longer
+max_recording_duration: 10 # Maximum command duration in seconds
+
+# Speech-to-text (Whisper)
+whisper_model: "base"      # Options: tiny, base, small, medium, large
+                            # tiny:   ~40MB RAM,  fastest,  least accurate
+                            # base:   ~70MB RAM,  fast,     good accuracy  ← recommended
+                            # small:  ~240MB RAM, medium,   better accuracy
+                            # medium: ~770MB RAM, slow,     high accuracy
+                            # large:  ~1.5GB RAM, slowest,  best accuracy
+
+language: "no"             # "no" = Norwegian, "en" = English, null = auto-detect
+                            # Auto-detect is slower but handles mixed languages
+
+stt_timeout: 30            # Seconds to wait for transcription
+
+# Text-to-speech
+use_openclaw_tts: true     # Use OpenClaw's built-in TTS tool (preferred)
+tts_fallback: "system"     # Fallback if OpenClaw TTS fails
+                            # Options: "system" (macOS 'say'), "none"
+
+# Service settings
+auto_start: true           # Auto-start on login (via launchd)
+log_level: "INFO"          # Options: DEBUG, INFO, WARNING, ERROR
+                            # Use DEBUG for troubleshooting
+
+log_file: "/Users/utlan1101/.openclaw/workspace/voice-interactions.log"
+
+# OpenClaw integration
+openclaw_bin: "openclaw"   # Path to openclaw binary
+                            # Use absolute path if not in PATH: "/usr/local/bin/openclaw"
+
+gateway_url: null          # Optional: Gateway API URL
+                            # Example: "http://localhost:3000"
+                            # If set, will try API calls instead of CLI
+
+# Porcupine API key
+# Get from: https://console.picovoice.ai/
+# Set via environment variable: PORCUPINE_ACCESS_KEY
+# Or uncomment and set here (not recommended for security):
+# porcupine_access_key: "your-key-here"
+
+# Advanced: Audio processing
+audio_gain: 1.0            # Audio input gain multiplier (1.0 = no change)
+                            # Increase if voice is too quiet: 1.5, 2.0
+                            # Decrease if clipping: 0.5, 0.7
+
+use_vad: true              # Use Voice Activity Detection for better silence detection
+vad_aggressiveness: 2      # 0 = least aggressive, 3 = most aggressive
+                            # Higher = cuts off faster but might clip speech
+
+# Advanced: Performance tuning
+preload_models: true       # Load Whisper model at startup (slower start, faster responses)
+use_fp16: false            # Use FP16 for Whisper (faster on supported GPUs, but macOS doesn't support this)
+
+# Advanced: Behavior
+confirmation_sound: true   # Play a sound when wake word detected
+response_sound: false      # Play a sound before speaking response
+
+# Advanced: Command filtering
+require_confirmation: []   # List of intent types that require voice confirmation
+                            # Example: ["send_message", "call"]
+
+blocked_intents: []        # List of intent types to block
+                            # Example: ["send_message"] to disable messaging
+
+# Advanced: Logging
+verbose_logging: false     # Log every audio frame (very verbose!)
+log_transcriptions: true   # Log all voice commands
+log_responses: true        # Log all responses
+
+# Advanced: Custom wake words
+# Download custom .ppn files from https://console.picovoice.ai/
+# Then reference them here:
+# wake_word: "/Users/utlan1101/.openclaw/workspace/skills/voice-wake/custom-wake-words/my-word.ppn"

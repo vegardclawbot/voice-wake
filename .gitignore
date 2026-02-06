@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# Logs
+*.log
+voice-wake-*.log
+
+# API Keys
+.env
+*.key
+
+# Audio files
+*.wav
+*.mp3
+*.m4a
+*.ogg
+
+# Models
+models/
+.cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+._*
+
+# Test files
+test_audio/
+recordings/
+
+# Config overrides (keep default config.yaml in git)
+config.local.yaml
